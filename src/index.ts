@@ -1,4 +1,4 @@
-import { base32 } from "./helpers/base32";
+import { base32 } from './helpers/base32.ts';
 
 const base32Regex = /^[0-9bcdefghjkmnpqrstuvwxyz]+$/;
 
@@ -59,10 +59,7 @@ export function compressGeohashes(input: string[], minLevel: number): string[] {
     return Array.from(geohashes);
   }
 
-  const effectiveMinLevel = Math.max(
-    Number.isFinite(minLevel) ? minLevel : 1,
-    1,
-  );
+  const effectiveMinLevel = Math.max(Number.isFinite(minLevel) ? minLevel : 1, 1);
 
   let changed = true;
 
