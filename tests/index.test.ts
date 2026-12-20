@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { compressGeohashes, getCombinations } from '../src/index.ts';
+import { compressGeohashes, getCombinations } from '../src/index';
 
 test('compresses all 32 children into their parent when precision allows', () => {
   const children = getCombinations('ezjmu');

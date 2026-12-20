@@ -1,4 +1,4 @@
-import { base32 } from './helpers/base32.ts';
+import { base32 } from './helpers/base32';
 
 const base32Regex = /^[0-9bcdefghjkmnpqrstuvwxyz]+$/;
 
