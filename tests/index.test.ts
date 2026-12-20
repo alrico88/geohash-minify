@@ -44,3 +44,39 @@ test("Test compression", () => {
     ),
   ).toStrictEqual(["ezjmgg", "ezjmu", "ezjmgu", "ezjmv"]);
 });
+
+test("normalizes case and deduplicates mixed-case siblings", () => {
+  const children = getCombinations("EZJMU");
+
+  expect(compressGeohashes(children, 1)).toStrictEqual(["ezjmu"]);
+
+  const duplicated = [
+    ...getCombinations("ezjmu").slice(0, 16),
+    ...getCombinations("EZJMU").slice(0, 16),
+  ];
+
+  expect(compressGeohashes(duplicated, 1)).toStrictEqual(
+    getCombinations("ezjmu").slice(0, 16),
+  );
+});
+
+test("rejects invalid geohash characters and empty strings", () => {
+  expect(() => compressGeohashes(["ezjma"], 1)).toThrow(/Invalid geohash/);
+  expect(() => compressGeohashes([""], 1)).toThrow(/Invalid geohash/);
+});
+
+test("guards non-finite or undefined minLevel", () => {
+  const children = getCombinations("ezjmu");
+
+  expect(compressGeohashes(children, Number.NaN)).toStrictEqual(["ezjmu"]);
+  expect(
+    compressGeohashes(children, undefined as unknown as number),
+  ).toStrictEqual(["ezjmu"]);
+});
+
+test("deduplicates redundant descendants when mixed precisions are present", () => {
+  expect(compressGeohashes(["u0", "u00", "u01"], 1)).toStrictEqual(["u0"]);
+  expect(
+    compressGeohashes(["u00", "u0", ...getCombinations("u0")], 1),
+  ).toStrictEqual(["u0"]);
+});
